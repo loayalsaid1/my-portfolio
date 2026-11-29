@@ -19,7 +19,7 @@ export const portfolioData = {
       ]
     },
     conclusion: [
-      "Over the past couple of years, that mindset has taken me from low-level C shells and early full-stack apps to architecting multi-tenant e-commerce apps on Salla, high-throughput Redis/PostgreSQL analytics pipelines, and platforms serving hundreds to thousands of active users.",
+      "Over the past couple of years, that mindset has taken me from low-level C shells and early full-stack apps to architecting multi-tenant SaaS products, event-driven analytics pipelines, and platforms used daily by hundreds of students, doctors, and educators.",
       "Beyond the code, I care deeply about the people around it. Whether collaborating in agile, cross-cultural teams or spending hours helping someone debug a broken environment on their machine, a small push can shape someone’s future impact ... and being part of that ...  is its own reward.",
       "I’m a firm believer in continuous learning (I even took McMaster University's \"Learning How to Learn\" just to get better at mastering hard things about 6 years ago). Always open to building impactful products, talking system architecture, or collaborating on meaningful engineering challenges."
     ]
