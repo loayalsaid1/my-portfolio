@@ -107,7 +107,7 @@ export const portfolioData = {
       title: "RemindMe",
       description: "Social media-like app for storing and sharing reminders, Whys, goals, and favourite quotes.",
       tech: "Python, Flask, SQLAlchemy, jQuery, Ajax, HTML, CSS",
-      imageUrl: "https://i.postimg.cc/Dz9DjV7m/Remind-Me-logo.png",
+      imageUrl: "https://i.postimg.cc/gJnkrxyY/remindme-medium-card.jpg",
       link: "https://remindme-e-wall.vercel.app/"
     },
     {
