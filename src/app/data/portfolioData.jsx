@@ -93,7 +93,7 @@ export const portfolioData = {
       title: "ProLearningHub",
       description: "E-learning portal builder with a Harvard-inspired learning experience. Built for educators to provide everything students need — in one place.",
       tech: "React, Redux, WebSockets, Node.js, Express, MySQL, OAuth2",
-      imageUrl: "https://i.postimg.cc/257KHw7h/Screenshot-11-5-2025-3547-prolearninghub-vercel-app.jpg",
+      imageUrl: "https://i.postimg.cc/rwWm7Pb9/new-prolearninghub-hero.png",
       link: "http://prolearninghub.vercel.app"
     },
     {
@@ -114,7 +114,7 @@ export const portfolioData = {
       title: "Now Track",
       description: "A web application designed for time tracking easily and efficiently.",
       tech: "NextJS & TailwindCSS [V0], PostgreSQL [Supabase]",
-      imageUrl: "https://i.postimg.cc/DfJphPLJ/Screenshot-11-5-2025-44142-nowtrack-vercel-app-Copy.jpg",
+      imageUrl: "https://i.postimg.cc/Bv6TL7L6/nowtrack-preview-card.png",
       link: "http://nowtrack.vercel.app"
     },
     {
