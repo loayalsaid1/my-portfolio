@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   title: "Loay Al-Said | Full-Stack Software Engineer",
   description:
-    "Loay Al-Said is a full-stack software engineer building purposeful products — from low-level C shells to multi-tenant SaaS platforms used daily by hundreds of students, doctors, and educators.",
+    "Loay Al-Said is a full-stack software engineer building purposeful products, from low-level C shells to multi-tenant SaaS platforms used daily by hundreds of students, doctors, and educators.",
 };
 
 export default function RootLayout({ children }) {

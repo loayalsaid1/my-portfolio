@@ -3,7 +3,7 @@ export const portfolioData = {
   hero: {
     name: "Loay Al-Said",
     title: "Full-Stack Software Engineer",
-    subtitle: "Creator of Axonelix, ProLearningHub, RemindMe, NowTrack, and a few others—pursuing a bit of impact along the way. I'm a Muslim, an ALX SE alum, a genuine tech lover, and a car enthusiast. More about me just below...   🙂",
+    subtitle: "Creator of Axonelix, ProLearningHub, RemindMe, NowTrack, and a few others, pursuing a bit of impact along the way. I'm a Muslim, an ALX SE alum, a genuine tech lover, and a car enthusiast. More about me just below...   🙂",
     backgroundImage: "https://placehold.co/1920x1080/1E293B/334155?text=DoHardThings"
   },
   about: {
@@ -91,7 +91,7 @@ export const portfolioData = {
     },
     {
       title: "ProLearningHub",
-      description: "E-learning portal builder with a Harvard-inspired learning experience. Built for educators to provide everything students need — in one place.",
+      description: "E-learning portal builder with a Harvard-inspired learning experience. Built for educators to provide everything students need in one place.",
       tech: "React, Redux, WebSockets, Node.js, Express, MySQL, OAuth2",
       imageUrl: "https://i.postimg.cc/rwWm7Pb9/new-prolearninghub-hero.png",
       link: "http://prolearninghub.vercel.app"
@@ -105,7 +105,7 @@ export const portfolioData = {
     },
     {
       title: "The Fog Is Lifting",
-      description: "A collection of documentaries, books, and series—guiding curious minds Exploring Islam with clarity and depth.",
+      description: "A collection of documentaries, books, and series, guiding curious minds Exploring Islam with clarity and depth.",
       tech: "HTML, CSS, JavaScript",
       imageUrl: "https://i.postimg.cc/xdfVGVTQ/Screenshot-11-5-2025-4234-the-fog-is-lifting-pages-dev.jpg",
       link: "http://the-fog-is-lifting.pages.dev"
@@ -143,7 +143,7 @@ export const portfolioData = {
   experience: [
     {
       title: "Cart-Bundles (Salla App) – Full-Stack SE",
-      subtitle: "Uteer — Contract | 9/2026",
+      subtitle: "Uteer · Contract | 9/2026",
       points: [
         "Architected and built a multi-tenant upsell and cross-sell app on Salla, a major e-commerce platform in the GCC. Stack: NestJS, BullMQ, Redis, PostgreSQL, TypeScript, Next.js, Zod, and TanStack Query, with embedded-iframe authentication inside the Salla admin.",
         "Moved high-throughput analytics writes off the database hot path with a lightweight event-driven pipeline: storefront events are buffered and aggregated in Redis, then flushed to PostgreSQL in batches, so traffic volume no longer drives database load.",

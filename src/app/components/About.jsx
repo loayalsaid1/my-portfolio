@@ -8,7 +8,7 @@ const About = ({ data }) => (
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 				<div className="lg:col-span-5">
 					<p className="font-mono text-sm text-muted leading-relaxed lg:sticky lg:top-28">
-						Engineering with intent — bridging business goals and technical
+						Engineering with intent: bridging business goals and technical
 						execution, one purposeful product at a time.
 					</p>
 				</div>

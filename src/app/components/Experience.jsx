@@ -18,6 +18,7 @@ const Experience = ({ items }) => (
 							{item.points.map((point, j) => (
 								<li key={j} className="flex gap-3 text-cream-dim text-[0.95rem] leading-relaxed">
 									<span className="text-muted font-mono shrink-0 select-none">—</span>
+									{/* <span className="text-muted font-mono shrink-0 select-none">›</span> */}
 									<span>{point}</span>
 								</li>
 							))}

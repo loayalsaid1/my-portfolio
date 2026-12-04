@@ -14,7 +14,7 @@ const Hero = ({ data, profileImage }) => (
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 				<div className="lg:col-span-8">
 					<p className="font-mono text-sm text-signal mb-6">
-						Full-Stack Software Engineer — Egypt
+						Full-Stack Software Engineer · Egypt
 					</p>
 					<h1 className="font-display text-[13vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[0.95] text-cream mb-8">
 						{data.name}
@@ -40,12 +40,14 @@ const Hero = ({ data, profileImage }) => (
 							Get In Touch
 						</a>
 					</div>
+					{/* meta strip — commented out for now
 					<div className="mt-14 pt-6 border-t border-line flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-muted">
 						<span>AXONELIX — 300+ USERS</span>
 						<span>CART-BUNDLES — SALLA</span>
 						<span>ALX SE — '23</span>
 						<span>PRODUCTION SAAS &amp; EDTECH</span>
 					</div>
+					*/}
 				</div>
 				<div className="lg:col-span-4">
 					<figure className="relative">
