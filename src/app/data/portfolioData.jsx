@@ -4,7 +4,13 @@ export const portfolioData = {
     name: "Loay Al-Said",
     title: "Full-Stack Software Engineer",
     subtitle: "Creator of Axonelix, ProLearningHub, RemindMe, NowTrack, and a few others, pursuing a bit of impact along the way. I'm a Muslim, an ALX SE alum, a genuine tech lover, and a car enthusiast. More about me just below...   🙂",
-    backgroundImage: "https://placehold.co/1920x1080/1E293B/334155?text=DoHardThings"
+    backgroundImage: "https://placehold.co/1920x1080/1E293B/334155?text=DoHardThings",
+    meta: [
+      { label: "AXONELIX", value: "300+ USERS" },
+      { label: "CART-BUNDLES", value: "SALLA APP" },
+      { label: "ALX SE", value: "'23" },
+      { label: "FOCUS", value: "SAAS & EDTECH" }
+    ]
   },
   about: {
     paragraphs: [

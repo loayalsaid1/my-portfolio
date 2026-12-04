@@ -40,13 +40,18 @@ const Hero = ({ data, profileImage }) => (
 							Get In Touch
 						</a>
 					</div>
-					{/* meta strip — commented out for now
-					<div className="mt-14 pt-6 border-t border-line flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-muted">
-						<span>AXONELIX — 300+ USERS</span>
-						<span>CART-BUNDLES — SALLA</span>
-						<span>ALX SE — '23</span>
-						<span>PRODUCTION SAAS &amp; EDTECH</span>
-					</div>
+					{/* meta strip — parked for now, variants in /hero-lab
+					{data.meta?.length > 0 && (
+						<div className="mt-14 pt-5 border-t border-line flex flex-wrap gap-x-10 gap-y-3">
+							{data.meta.map((item, i) => (
+								<span key={item.label} className="font-mono text-xs flex items-baseline gap-2">
+									<span className="text-signal">{String(i + 1).padStart(2, '0')}</span>
+									<span className="text-muted">{item.label}</span>
+									<span className="text-cream-dim">{item.value}</span>
+								</span>
+							))}
+						</div>
+					)}
 					*/}
 				</div>
 				<div className="lg:col-span-4">
