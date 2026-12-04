@@ -336,7 +336,7 @@ export const portfolioData = {
     },
     {
       title: "Blockchain Development Bootcamp",
-      institution: "Blokkat with ChainLink & Scroll (Ongoing)",
+      institution: "Blokkat with ChainLink & Scroll (Not completed)",
     },
     {
       title: "Learning How to Learn",

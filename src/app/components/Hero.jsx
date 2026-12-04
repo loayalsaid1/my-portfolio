@@ -2,14 +2,13 @@ import React from 'react';
 
 const Hero = ({ data, profileImage }) => (
 	<section id="hero" className="min-h-screen flex items-center pt-28 pb-16 md:pt-32 relative overflow-hidden">
-		{/* faint blueprint dot grid */}
+		{/* blueprint grid */}
+		<div aria-hidden className="absolute inset-0 bg-blueprint pointer-events-none" />
+		{/* signal glow */}
 		<div
 			aria-hidden
-			className="absolute inset-0 opacity-[0.5] pointer-events-none"
-			style={{
-				backgroundImage: 'radial-gradient(var(--color-line) 1px, transparent 1px)',
-				backgroundSize: '28px 28px',
-			}}
+			className="absolute -top-40 right-[-10%] w-[600px] h-[600px] rounded-full pointer-events-none"
+			style={{ background: 'radial-gradient(circle, rgba(255,106,61,0.14) 0%, transparent 65%)' }}
 		/>
 		<div className="max-w-6xl mx-auto px-6 w-full relative">
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -17,45 +16,59 @@ const Hero = ({ data, profileImage }) => (
 					<p className="font-mono text-sm text-signal mb-6">
 						Full-Stack Software Engineer — Egypt
 					</p>
-					<h1 className="font-display text-[13vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[0.95] text-ink mb-8">
+					<h1 className="font-display text-[13vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[0.95] text-cream mb-8">
 						{data.name}
 					</h1>
-					<p className="font-display text-xl md:text-2xl text-ink-soft max-w-xl leading-snug mb-6">
+					<p className="font-display text-xl md:text-2xl text-cream-dim max-w-xl leading-snug mb-6">
 						{data.title}
 					</p>
-					<p className="text-muted text-lg leading-relaxed max-w-2xl mb-10">
+					<p className="text-cream-dim text-lg leading-relaxed max-w-2xl mb-10">
 						{data.subtitle}
 					</p>
 					<div className="flex flex-col sm:flex-row gap-4">
 						<a
 							href="#featured-projects"
-							className="inline-flex items-center justify-center gap-2 bg-ink text-paper font-medium px-7 py-3.5 rounded-md hover:bg-signal transition-colors duration-300"
+							className="inline-flex items-center justify-center gap-2 bg-signal text-night font-semibold px-7 py-3.5 rounded-md hover:bg-cream transition-colors duration-300"
 						>
 							View My Work
 							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
 						</a>
 						<a
 							href="#contact"
-							className="inline-flex items-center justify-center gap-2 border border-line-dark text-ink font-medium px-7 py-3.5 rounded-md hover:border-ink transition-colors duration-300"
+							className="inline-flex items-center justify-center gap-2 border border-line-strong text-cream font-medium px-7 py-3.5 rounded-md hover:border-cream transition-colors duration-300"
 						>
 							Get In Touch
 						</a>
 					</div>
+					<div className="mt-14 pt-6 border-t border-line flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-muted">
+						<span>AXONELIX — 300+ USERS</span>
+						<span>CART-BUNDLES — SALLA</span>
+						<span>ALX SE — '23</span>
+						<span>PRODUCTION SAAS &amp; EDTECH</span>
+					</div>
 				</div>
 				<div className="lg:col-span-4">
-					<figure className="dossier-card p-3">
-						<div className="aspect-[4/5] overflow-hidden bg-paper-deep">
-							<img
-								src={profileImage}
-								alt="Loay Al-Said"
-								className="w-full h-full object-cover"
-								onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/600x750/F4F2EC/17181C?text=Loay'; }}
-							/>
+					<figure className="relative">
+						<div aria-hidden className="absolute -bottom-3 -right-3 w-full h-full border border-line-strong/70 translate-x-2 translate-y-2" />
+						<div className="dossier-card p-3 relative">
+							<div className="aspect-[4/5] overflow-hidden bg-well relative">
+								<img
+									src={profileImage}
+									alt="Loay Al-Said"
+									className="w-full h-full object-cover object-center"
+									onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/600x750/14161B/EDEBE3?text=Loay'; }}
+								/>
+								{/* corner ticks */}
+								<span aria-hidden className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-signal" />
+								<span aria-hidden className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-signal" />
+								<span aria-hidden className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-signal" />
+								<span aria-hidden className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-signal" />
+							</div>
+							<figcaption className="flex justify-between items-center px-2 pt-3 pb-1 font-mono text-xs text-muted">
+								<span>FIG. 01</span>
+								<span>ALX SE · '23</span>
+							</figcaption>
 						</div>
-						<figcaption className="flex justify-between items-center px-2 pt-3 pb-1 font-mono text-xs text-muted">
-							<span>Fig. 01</span>
-							<span>ALX SE · '23</span>
-						</figcaption>
 					</figure>
 				</div>
 			</div>

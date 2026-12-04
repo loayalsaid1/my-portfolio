@@ -13,17 +13,17 @@ const About = ({ data }) => (
 					</p>
 				</div>
 				<div className="lg:col-span-7 max-w-2xl">
-					<div className="space-y-6 text-ink-soft text-[1.05rem] leading-[1.8]">
+					<div className="space-y-6 text-cream-dim text-[1.05rem] leading-[1.8]">
 						{data.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
 					</div>
 
 					<div className="dossier-card mt-10 p-6 md:p-8">
-						<h3 className="font-display text-xl font-bold text-ink mb-4">
+						<h3 className="font-display text-xl font-bold text-cream mb-4">
 							{data.whatMakesMeTick.title}
 						</h3>
 						<ul className="space-y-3">
 							{data.whatMakesMeTick.points.map((point, i) => (
-								<li key={i} className="flex gap-3 text-ink-soft leading-relaxed">
+								<li key={i} className="flex gap-3 text-cream-dim leading-relaxed">
 									<span className="text-signal font-mono mt-1 shrink-0">→</span>
 									{point}
 								</li>
@@ -31,7 +31,7 @@ const About = ({ data }) => (
 						</ul>
 					</div>
 
-					<div className="space-y-6 text-ink-soft text-[1.05rem] leading-[1.8] mt-10">
+					<div className="space-y-6 text-cream-dim text-[1.05rem] leading-[1.8] mt-10">
 						{data.conclusion.map((p, i) => <p key={i}>{p}</p>)}
 					</div>
 				</div>

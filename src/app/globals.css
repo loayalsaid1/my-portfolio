@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette — paper / ink / signal */
-  --color-paper: #F4F2EC;
-  --color-paper-deep: #ECEAE1;
-  --color-surface: #FBFAF6;
-  --color-ink: #17181C;
-  --color-ink-soft: #3E4148;
-  --color-muted: #6B6E76;
-  --color-line: #DEDACB;
-  --color-line-dark: #C9C5B4;
-  --color-signal: #D9481F;
-  --color-signal-deep: #B23A14;
+  /* Palette — midnight / cream / signal */
+  --color-night: #0C0D10;
+  --color-panel: #14161B;
+  --color-panel-2: #1A1D24;
+  --color-well: #090A0C;
+  --color-cream: #EDEBE3;
+  --color-cream-dim: #B7B4A9;
+  --color-muted: #7E818B;
+  --color-line: #24272F;
+  --color-line-strong: #343845;
+  --color-signal: #FF6A3D;
+  --color-signal-deep: #D14A24;
 
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
@@ -23,8 +24,8 @@
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-night);
+    color: var(--color-cream);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
@@ -33,31 +34,57 @@
   }
   ::selection {
     background: var(--color-signal);
-    color: var(--color-paper);
+    color: var(--color-night);
   }
 }
 
 @layer components {
-  /* Dossier-style section heading: mono index + display title + hairline */
+  /* Section heading: mono index + display title + hairline */
   .section-heading {
     @apply flex items-baseline gap-4 mb-12 md:mb-16;
   }
   .section-heading__index {
-    @apply font-mono text-xs text-signal tracking-normal shrink-0;
+    @apply font-mono text-xs text-signal shrink-0;
   }
   .section-heading__title {
-    @apply font-display text-3xl md:text-[2.75rem] font-bold tracking-tight text-ink leading-none;
+    @apply font-display text-3xl md:text-[2.75rem] font-bold tracking-tight text-cream leading-none;
   }
   .section-heading__rule {
     @apply flex-1 h-px bg-line self-center;
   }
 
-  /* Hairline card used across projects / skills / education */
+  /* Panel card */
   .dossier-card {
-    @apply bg-surface border border-line;
+    @apply bg-panel border border-line;
     box-shadow:
-      0 1px 2px rgba(23, 24, 28, 0.04),
-      0 16px 40px -24px rgba(23, 24, 28, 0.18);
+      0 1px 0 rgba(255, 255, 255, 0.03) inset,
+      0 24px 60px -32px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Faint engineering grid */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgba(237, 235, 227, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(237, 235, 227, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Film grain overlay */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Social icons: force svg to link size regardless of width/height attrs */
+  .social-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    display: block;
   }
 
   .fade-in-section {
@@ -79,10 +106,10 @@
 
 /* Refined scrollbar */
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--color-paper); }
+::-webkit-scrollbar-track { background: var(--color-night); }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-line-dark);
-  border: 2px solid var(--color-paper);
+  background: var(--color-line-strong);
+  border: 2px solid var(--color-night);
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }

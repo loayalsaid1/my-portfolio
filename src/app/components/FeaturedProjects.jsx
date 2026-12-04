@@ -13,7 +13,7 @@ const FeaturedProjects = ({ projects }) => (
 						className="fade-in-section"
 						style={{ transitionDelay: `${Math.min(i, 8) * 60}ms` }}
 					>
-						<ProjectCard project={project} featured={false} />
+						<ProjectCard project={project} index={i} />
 					</div>
 				))}
 			</div>

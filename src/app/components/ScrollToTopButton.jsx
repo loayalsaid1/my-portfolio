@@ -3,7 +3,7 @@ import React from 'react';
 const ScrollToTopButton = () => (
 	<button
 		id="scrollTopButton"
-		className="fixed bottom-6 right-6 bg-ink text-paper p-3 rounded-md shadow-lg hover:bg-signal transition-colors duration-300 opacity-0 invisible z-50"
+		className="fixed bottom-6 right-6 bg-cream text-night p-3 rounded-md shadow-lg hover:bg-signal transition-colors duration-300 opacity-0 invisible z-50"
 		title="Scroll to top"
 		aria-label="Scroll to top"
 	>

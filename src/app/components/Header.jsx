@@ -20,14 +20,14 @@ export default function Header({ navLinks }) {
 		<header
 			className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
 				scrolled
-					? 'bg-paper/90 backdrop-blur-md border-b border-line'
+					? 'bg-night/85 backdrop-blur-md border-b border-line'
 					: 'bg-transparent border-b border-transparent'
 			}`}
 		>
 			<nav className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
 				<a
 					href="#"
-					className="font-display font-bold text-lg tracking-tight text-ink"
+					className="font-display font-bold text-lg tracking-tight text-cream"
 					onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
 				>
 					Loay Al-Said<span className="text-signal">.</span>
@@ -37,7 +37,7 @@ export default function Header({ navLinks }) {
 						<a
 							key={link.href}
 							href={link.href}
-							className="font-mono text-[13px] text-muted hover:text-ink transition-colors duration-200"
+							className="font-mono text-[13px] text-muted hover:text-cream transition-colors duration-200"
 							onClick={handleNavLinkClick}
 						>
 							{link.label}
@@ -45,7 +45,7 @@ export default function Header({ navLinks }) {
 					))}
 				</div>
 				<button
-					className="md:hidden text-ink p-2 -mr-2"
+					className="md:hidden text-cream p-2 -mr-2"
 					onClick={toggleMobileMenu}
 					aria-label="Toggle menu"
 					aria-expanded={isMobileMenuOpen}
@@ -56,13 +56,13 @@ export default function Header({ navLinks }) {
 				</button>
 			</nav>
 			<div
-				className={`md:hidden bg-paper border-b border-line overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+				className={`md:hidden bg-night border-b border-line overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
 			>
 				{navLinks.map(link => (
 					<a
 						key={link.href}
 						href={link.href}
-						className="block py-3 px-6 font-mono text-sm text-muted hover:text-ink hover:bg-paper-deep transition-colors duration-200"
+						className="block py-3 px-6 font-mono text-sm text-muted hover:text-cream hover:bg-panel transition-colors duration-200"
 						onClick={handleNavLinkClick}
 					>
 						{link.label}
