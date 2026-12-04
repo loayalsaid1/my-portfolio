@@ -1,42 +1,68 @@
 'use client';
 
-import React, {useState} from 'react';
-
+import React, { useState, useEffect } from 'react';
 
 export default function Header({ navLinks }) {
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-	
+	const [scrolled, setScrolled] = useState(false);
+
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 24);
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	}, []);
+
 	const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-	
-	const handleNavLinkClick = () => {
-		setIsMobileMenuOpen(false); 
-	};
+	const handleNavLinkClick = () => setIsMobileMenuOpen(false);
 
 	return (
-		<header className="bg-slate-900/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-lg border-b border-white/5">
-			<nav className="container mx-auto px-6 py-4 flex justify-between items-center">
-				<a href="#" className="text-2xl font-bold text-white" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Loay Al-Said</a>
-				<div className="space-x-4 hidden md:flex">
+		<header
+			className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+				scrolled
+					? 'bg-paper/90 backdrop-blur-md border-b border-line'
+					: 'bg-transparent border-b border-transparent'
+			}`}
+		>
+			<nav className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+				<a
+					href="#"
+					className="font-display font-bold text-lg tracking-tight text-ink"
+					onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+				>
+					Loay Al-Said<span className="text-signal">.</span>
+				</a>
+				<div className="hidden md:flex items-center gap-7">
 					{navLinks.map(link => (
-						<a key={link.href} href={link.href} className="text-slate-300 hover:text-accent transition-colors duration-300 px-2 py-1 rounded-md" onClick={handleNavLinkClick}>{link.label}</a>
+						<a
+							key={link.href}
+							href={link.href}
+							className="font-mono text-[13px] text-muted hover:text-ink transition-colors duration-200"
+							onClick={handleNavLinkClick}
+						>
+							{link.label}
+						</a>
 					))}
 				</div>
-				<button id="mobile-menu-button" className="md:hidden text-slate-300 focus:outline-none" onClick={toggleMobileMenu}>
+				<button
+					className="md:hidden text-ink p-2 -mr-2"
+					onClick={toggleMobileMenu}
+					aria-label="Toggle menu"
+					aria-expanded={isMobileMenuOpen}
+				>
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-6 h-6">
-						<path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+						<path strokeLinecap="round" strokeLinejoin="round" d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"} />
 					</svg>
 				</button>
 			</nav>
-			{/* Mobile Menu with Transition */}
-			<div 
-				id="mobile-menu" 
-				className={`overflow-hidden md:hidden bg-gradient-to-br-slate-800 transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+			<div
+				className={`md:hidden bg-paper border-b border-line overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
 			>
 				{navLinks.map(link => (
-					<a 
-						key={link.href} 
-						href={link.href} 
-						className="block py-3 px-6 text-slate-300 hover:text-accent hover:bg-slate-700 transition-colors duration-200" 
+					<a
+						key={link.href}
+						href={link.href}
+						className="block py-3 px-6 font-mono text-sm text-muted hover:text-ink hover:bg-paper-deep transition-colors duration-200"
 						onClick={handleNavLinkClick}
 					>
 						{link.label}

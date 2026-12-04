@@ -1,26 +1,66 @@
 import React from 'react';
 
 const Hero = ({ data, profileImage }) => (
-  <section id="hero" className="min-h-screen flex items-center justify-center pt-20 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('${data.backgroundImage}')` }}>
-    <div className="container mx-auto px-6 text-center">
-      <img src={profileImage} alt="Loay Al-Said" className="w-48 h-48 md:w-60 md:h-60 mx-auto rounded-full object-cover shadow-2xl border-4 border-cyan-400 mb-8"
-           onError={(e) => { e.target.onerror = null; e.target.src='https://placehold.co/200x200/3B82F6/FFFFFF?text=Loay'; }} />
-      <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4">
-        Hi, I'm <span className="text-accent">{data.name}</span>
-      </h1>
-      <p className="text-xl md:text-2xl text-slate-300 mb-6 font-medium">{data.title}</p>
-      <p className="text-lg text-slate-400 max-w-3xl mx-auto mb-10">{data.subtitle}</p>
-      <div className="flex flex-col items-center space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4 mb-4">
-        <a href="#featured-projects" className="w-full sm:w-auto bg-accent text-slate-900 font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-accent-darker hover:text-white transition-all duration-300 transform hover:scale-105">
-          View My Work
-        </a>
-        <a href="#contact" className="w-full sm:w-auto bg-slate-700 text-white font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-slate-600 transition-all duration-300 transform hover:scale-105">
-          Get In Touch
-        </a>
-      </div>
-    </div>
-  </section>
+	<section id="hero" className="min-h-screen flex items-center pt-28 pb-16 md:pt-32 relative overflow-hidden">
+		{/* faint blueprint dot grid */}
+		<div
+			aria-hidden
+			className="absolute inset-0 opacity-[0.5] pointer-events-none"
+			style={{
+				backgroundImage: 'radial-gradient(var(--color-line) 1px, transparent 1px)',
+				backgroundSize: '28px 28px',
+			}}
+		/>
+		<div className="max-w-6xl mx-auto px-6 w-full relative">
+			<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+				<div className="lg:col-span-8">
+					<p className="font-mono text-sm text-signal mb-6">
+						Full-Stack Software Engineer — Egypt
+					</p>
+					<h1 className="font-display text-[13vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[0.95] text-ink mb-8">
+						{data.name}
+					</h1>
+					<p className="font-display text-xl md:text-2xl text-ink-soft max-w-xl leading-snug mb-6">
+						{data.title}
+					</p>
+					<p className="text-muted text-lg leading-relaxed max-w-2xl mb-10">
+						{data.subtitle}
+					</p>
+					<div className="flex flex-col sm:flex-row gap-4">
+						<a
+							href="#featured-projects"
+							className="inline-flex items-center justify-center gap-2 bg-ink text-paper font-medium px-7 py-3.5 rounded-md hover:bg-signal transition-colors duration-300"
+						>
+							View My Work
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+						</a>
+						<a
+							href="#contact"
+							className="inline-flex items-center justify-center gap-2 border border-line-dark text-ink font-medium px-7 py-3.5 rounded-md hover:border-ink transition-colors duration-300"
+						>
+							Get In Touch
+						</a>
+					</div>
+				</div>
+				<div className="lg:col-span-4">
+					<figure className="dossier-card p-3">
+						<div className="aspect-[4/5] overflow-hidden bg-paper-deep">
+							<img
+								src={profileImage}
+								alt="Loay Al-Said"
+								className="w-full h-full object-cover"
+								onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/600x750/F4F2EC/17181C?text=Loay'; }}
+							/>
+						</div>
+						<figcaption className="flex justify-between items-center px-2 pt-3 pb-1 font-mono text-xs text-muted">
+							<span>Fig. 01</span>
+							<span>ALX SE · '23</span>
+						</figcaption>
+					</figure>
+				</div>
+			</div>
+		</div>
+	</section>
 );
-
 
 export default Hero;

@@ -1,142 +1,88 @@
-/* @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-} */
-
 @import "tailwindcss";
 
 @theme {
+  /* Palette — paper / ink / signal */
+  --color-paper: #F4F2EC;
+  --color-paper-deep: #ECEAE1;
+  --color-surface: #FBFAF6;
+  --color-ink: #17181C;
+  --color-ink-soft: #3E4148;
+  --color-muted: #6B6E76;
+  --color-line: #DEDACB;
+  --color-line-dark: #C9C5B4;
+  --color-signal: #D9481F;
+  --color-signal-deep: #B23A14;
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
   --breakpoint-xs: 26.625rem;
-
-  /* Custom Colors */
-  --color-dark-blue: #0B1120;         /* darker elegant blue */
-  --color-light-text: #E2E8F0;        /* lighter text for better readability */
-  --color-cyan-vibrant: #06B6D4;      /* vibrant cyan */
-  --color-cyan-darker: #0891B2;       /* darker cyan for hover */
-
-
-  --color-accent: var(--color-cyan-vibrant);
-  --color-accent-darker: var(--color-cyan-darker);
 }
 
 @layer base {
   body {
-    font-family: 'Outfit', sans-serif;
-    background-color: var(--color-dark-blue);
-    color: var(--color-light-text);
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
   html {
     scroll-behavior: smooth;
   }
-
-  a[href^="#"], button {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-paper);
   }
 }
+
 @layer components {
-  .section-title {
-    @apply relative mb-8
+  /* Dossier-style section heading: mono index + display title + hairline */
+  .section-heading {
+    @apply flex items-baseline gap-4 mb-12 md:mb-16;
   }
-  .section-title::after {
-    @apply content-[''] block w-[80px] h-1 bg-gradient-to-r from-accent to-accent-darker my-3 rounded-sm;
+  .section-heading__index {
+    @apply font-mono text-xs text-signal tracking-normal shrink-0;
   }
-
-  /* Project Card Content */
-  .project-card-content {
-    @apply flex flex-col h-full 
-      border border-white/5 backdrop-blur-[10px]
-      transition-all duration-400 ease-[cubic-bezier(0.25,0.1,0.25,1.0)]
-      shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),_0_8px_10px_-6px_rgba(0,0,0,0.1)];
+  .section-heading__title {
+    @apply font-display text-3xl md:text-[2.75rem] font-bold tracking-tight text-ink leading-none;
   }
-  .project-card-content:hover {
-    @apply -translate-y-2 shadow-[0_20px_30px_-10px_rgba(6,182,212,0.15),_0_10px_15px_-6px_rgba(6,182,212,0.1)];
+  .section-heading__rule {
+    @apply flex-1 h-px bg-line self-center;
   }
 
-  .skills-genre-icon {
-    @apply text-accent mr-3;
+  /* Hairline card used across projects / skills / education */
+  .dossier-card {
+    @apply bg-surface border border-line;
+    box-shadow:
+      0 1px 2px rgba(23, 24, 28, 0.04),
+      0 16px 40px -24px rgba(23, 24, 28, 0.18);
   }
-
-   a.bg-accent, button.bg-accent { 
-       box-shadow: 0 10px 15px -3px rgba(6, 182, 212, 0.3); 
-   }
-   a.bg-accent:hover, button.bg-accent:hover {
-       box-shadow: 0 15px 20px -5px rgba(6, 182, 212, 0.4); 
-   }
-
-}
-
-
-@layer utilities {
-  @media (min-width: 26.625rem) and (max-width: 39.999rem) {
-    .container {
-      max-width: 100%;
-      
-    }
-  }
-
-  .bg-gradient-to-br-slate-800 {
-        @apply bg-gradient-to-br from-slate-800 to-slate-900; /* Using Tailwind's gradient utilities */
-  }
-  .bg-gradient-to-br-slate-900 {
-        @apply bg-gradient-to-br from-slate-900 to-slate-950;
-  }
-
-  .bg-gradient-to-br-sky-600{
-    @apply bg-gradient-to-br from-sky-600 to-sky-700;
-  }
-  .bg-gradient-to-br-emerald-600{
-    @apply bg-gradient-to-br from-emerald-600 to-emerald-700;
-  }
-  .bg-gradient-to-br-indigo-600{
-    @apply bg-gradient-to-br from-indigo-600 to-indigo-700;
-  }
-  .bg-gradient-to-br-amber-600{
-    @apply bg-gradient-to-br from-amber-600 to-amber-700;
-  }
-  .bg-gradient-to-br-rose-600{
-    @apply bg-gradient-to-br from-rose-600 to-rose-700;
-  }
-  .bg-gradient-to-br-teal-600{
-    @apply bg-gradient-to-br from-teal-600 to-teal-700;
-  }
-
 
   .fade-in-section {
-    @apply opacity-0 translate-y-[30px] transition-opacity duration-800 ease-out;
+    @apply opacity-0 translate-y-6 transition-all duration-700 ease-out;
   }
   .fade-in-section.is-visible {
     @apply opacity-100 translate-y-0;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in-section {
+      @apply opacity-100 translate-y-0 transition-none;
+    }
+    html, body {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 /* Refined scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-slate-800); } 
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-paper); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, var(--color-accent), var(--color-accent-darker));
-  border-radius: 4px;
+  background: var(--color-line-dark);
+  border: 2px solid var(--color-paper);
+  border-radius: 6px;
 }
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, var(--color-accent-darker), #0E7490); /* Use a slightly different shade */ }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
