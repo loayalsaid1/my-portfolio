@@ -55,7 +55,7 @@ const Hero = ({ data, profileImage }) => (
 					*/}
 				</div>
 				<div className="lg:col-span-4">
-					<figure className="relative">
+					<figure className="relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-none mx-auto lg:mx-0">
 						<div aria-hidden className="absolute -bottom-3 -right-3 w-full h-full border border-line-strong/70 translate-x-2 translate-y-2" />
 						<div className="dossier-card p-3 relative">
 							<div className="aspect-[4/5] overflow-hidden bg-well relative">
